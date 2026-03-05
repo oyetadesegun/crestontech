@@ -70,18 +70,17 @@ export default function ProjectsV2() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
-            {projects.slice(0, 4).map((project, index) => (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
+            {projects.slice(0, 3).map((project, index) => (
               <motion.a
                 href={`/1/projects/${project.id}`}
                 key={project.id}
                 initial={{ opacity: 0, y: 50 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.2 }}
-                className={`group relative block ${index % 2 !== 0 ? 'md:mt-24' : ''}`}
               >
                 {/* Image Container with Parallax-like scale */}
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white/5">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={project.imageUrl || "https://images.unsplash.com/photo-1541888086225-ee8269d9cdb8?q=80&w=800&auto=format&fit=crop"}
@@ -121,7 +120,7 @@ export default function ProjectsV2() {
               </motion.a>
             ))}
           </div>
-          {projects.length > 4 && (
+          {projects.length > 3 && (
              <motion.div 
                className="mt-32 flex justify-center"
                initial={{ opacity: 0, y: 30 }}
