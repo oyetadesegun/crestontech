@@ -1,7 +1,15 @@
-import NextAuth, { NextAuthOptions } from "next-auth";
+import NextAuth, { NextAuthOptions, DefaultSession } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
 import { prisma } from "@/src/lib/prisma";
+
+declare module "next-auth" {
+  interface Session extends DefaultSession {
+    user: {
+      id: string;
+    } & DefaultSession["user"];
+  }
+}
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -58,7 +66,11 @@ export const authOptions: NextAuthOptions = {
             user.password,
           );
           if (isPasswordValid) {
-            return { id: user.id.toString(), email: user.email, name: user.name };
+            return {
+              id: user.id.toString(),
+              email: user.email,
+              name: user.name,
+            };
           }
 
           return null;
