@@ -82,37 +82,44 @@ const Projects = () => {
                 transition={{ duration: 0.6, delay: i * 0.15 }}
                 className="group relative rounded-xl overflow-hidden glass-card block"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-muted">
+                <div className="aspect-[4/3] overflow-hidden bg-muted relative">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={project.imageUrl || "https://images.unsplash.com/photo-1541888086225-[ee8269d9cdb8?q=80&w=600&auto=format&fit=crop]"}
+                    src={project.imageUrl || "https://images.unsplash.com/photo-1541888086225-ee8269d9cdb8?q=80&w=600&auto=format&fit=crop"}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-                </div>
-
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full uppercase tracking-wider">
+                  {/* Improved Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+                  
+                  {/* Top Category Tag */}
+                  <div className="absolute top-4 left-4">
+                    <span className="text-[10px] font-bold text-white bg-primary/20 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full uppercase tracking-[0.2em]">
                       {project.category}
                     </span>
                   </div>
-                  <h3 className="text-xl font-display font-bold mb-1 group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <div className="flex items-center gap-1 text-muted-foreground text-sm mb-2">
-                    <MapPin className="w-3 h-3" />
-                    {project.location}
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    {project.description}
-                  </p>
-                </div>
 
-                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary/10 backdrop-blur flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
-                  <ArrowUpRight className="w-5 h-5 text-primary" />
+                  {/* Corner Icon */}
+                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-y-[-10px] group-hover:translate-y-0 transition-all duration-500">
+                    <ArrowUpRight className="w-5 h-5 text-white" />
+                  </div>
+
+                  {/* Bottom Text Content with Glassmorphism */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    <h3 className="text-2xl font-display font-bold text-white mb-2 leading-tight">
+                      {project.title}
+                    </h3>
+                    <div className="flex items-center gap-2 text-white/70 text-sm mb-4">
+                      <MapPin className="w-3.5 h-3.5 text-primary" />
+                      {project.location}
+                    </div>
+                    <div className="h-0 overflow-hidden group-hover:h-auto opacity-0 group-hover:opacity-100 transition-all duration-500 delay-100">
+                      <p className="text-sm text-white/60 leading-relaxed line-clamp-2 italic">
+                        {project.description}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </motion.a>
             ))}

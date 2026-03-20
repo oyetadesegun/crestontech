@@ -19,6 +19,7 @@ export default function AboutV2() {
     "Registered with Corporate Affairs Commission (RC: 1796046)",
     "Adherence to international engineering standards",
     "ISO-compliant quality management processes",
+    "Advanced NDT and Subsurface investigation labs",
     "Full insurance coverage on all active projects",
   ];
 
@@ -42,9 +43,9 @@ export default function AboutV2() {
             </h2>
             
             <p className="text-white/60 text-lg md:text-xl font-light leading-relaxed mb-8">
-              Crestontech Engineering Limited isn't just a construction company—we are architects of stability. 
-              Based in Lagos, we deploy advanced methodologies and unyielding engineering principles to conquer 
-              the most demanding terrains.
+              Crestontech Engineering Limited isn't just a construction company—we are architects of 
+              stability. Based in Lagos, we deploy advanced geotechnical intelligence, NDT diagnostics, 
+              and unyielding engineering principles to conquer the most demanding terrains.
             </p>
 
             <ul className="space-y-4 mb-10">

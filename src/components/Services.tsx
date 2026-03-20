@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Hammer, Building2, Mountain, Wrench, Ruler, FlaskConical } from "lucide-react";
+import { Hammer, Building2, Mountain, Wrench, Ruler, FlaskConical, Search, Scan, Activity } from "lucide-react";
 
 const services = [
   {
@@ -34,6 +34,21 @@ const services = [
     icon: FlaskConical,
     title: "Material Testing",
     description: "Comprehensive laboratory and on-site testing of construction materials for quality assurance.",
+  },
+  {
+    icon: Search,
+    title: "Sub-Soil Investigation",
+    description: "In-depth subsurface exploration and analysis to determine soil engineering properties and groundwater conditions.",
+  },
+  {
+    icon: Scan,
+    title: "Non-Destructive Test",
+    description: "Advanced diagnostic methods to evaluate structural integrity without compromising the material or structure.",
+  },
+  {
+    icon: Activity,
+    title: "Pile Load Test",
+    description: "Precise field testing to verify the actual load-carrying capacity and performance of deep foundations.",
   },
 ];
 

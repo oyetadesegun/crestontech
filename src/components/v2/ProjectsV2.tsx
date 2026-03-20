@@ -80,41 +80,64 @@ export default function ProjectsV2() {
                 transition={{ duration: 0.8, delay: index * 0.2 }}
               >
                 {/* Image Container with Parallax-like scale */}
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={project.imageUrl || "https://images.unsplash.com/photo-1541888086225-ee8269d9cdb8?q=80&w=800&auto=format&fit=crop"}
-                    alt={project.title}
-                    className="w-full h-full object-cover transform scale-[1.03] group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] saturate-50 group-hover:saturate-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06080A]/80 via-[#06080A]/20 to-transparent opacity-80 group-hover:opacity-40 transition-opacity duration-700" />
-                  
-                  {/* Hover Overlay Details */}
-                  <div className="absolute inset-x-6 top-6 flex justify-between items-start opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-y-4 group-hover:translate-y-0">
-                    <span className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest">
-                      {project.category}
-                    </span>
-                    <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-[#06080A] transform -rotate-45 group-hover:rotate-0 transition-transform duration-500">
-                      <ArrowUpRight className="w-5 h-5" />
+                <div className="h-full group relative overflow-hidden rounded-[2rem] bg-[#0A0C10] border border-white/5 transition-all duration-700 hover:border-primary/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                  {/* Image with subtle zoom and parallax effect */}
+                  <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.imageUrl || "https://images.unsplash.com/photo-1541888086225-ee8269d9cdb8?q=80&w=800&auto=format&fit=crop"}
+                      alt={project.title}
+                      className="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[2s] ease-[cubic-bezier(0.2,0,0,1)] saturate-[0.8] group-hover:saturate-100"
+                    />
+                    
+                    {/* Multi-layered Premium Gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#06080A] via-[#06080A]/40 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-700" />
+                    <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#06080A] to-transparent opacity-100" />
+                    
+                    {/* Floating Tech/Category Badge */}
+                    <div className="absolute top-6 left-6 overflow-hidden">
+                      <span className="inline-block bg-white/5 backdrop-blur-xl border border-white/10 text-white/90 px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-[0.2em] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-[cubic-bezier(0.2,0,0,1)]">
+                        {project.category}
+                      </span>
                     </div>
-                  </div>
-                </div>
 
-                {/* Text Content Below */}
-                <div className="mt-8 space-y-4">
-                  <div className="flex justify-between items-baseline border-b border-white/10 pb-6">
-                    <h3 className="text-3xl font-display font-medium text-white group-hover:text-primary transition-colors">
-                      {project.title}
-                    </h3>
-                    <span className="text-white/40 font-mono text-sm">{project.year}</span>
-                  </div>
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center gap-2 text-white/50 text-sm">
-                      <MapPin className="w-4 h-4" /> {project.location}
+                    {/* Aesthetic Year Indicator */}
+                    <div className="absolute top-6 right-6">
+                      <span className="text-white/20 font-display text-4xl font-black italic tracking-tighter opacity-0 group-hover:opacity-40 transition-opacity duration-1000">
+                        {project.year}
+                      </span>
                     </div>
-                    <p className="text-white/40 font-light leading-relaxed line-clamp-2">
-                      {project.description}
-                    </p>
+
+                    {/* Main Content Overlay */}
+                    <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col justify-end">
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-2 text-primary font-mono text-[10px] uppercase tracking-[0.3em] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                          <span className="w-8 h-[1px] bg-primary/50" />
+                          {project.location}
+                        </div>
+                        
+                        <h3 className="text-3xl md:text-4xl font-display font-medium text-white leading-tight">
+                          {project.title.split(' ').map((word, i) => (
+                            <span key={i} className="inline-block mr-2 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700" style={{ transitionDelay: `${i * 100}ms` }}>
+                              {word}
+                            </span>
+                          ))}
+                        </h3>
+                        
+                        <p className="text-white/50 font-light leading-relaxed line-clamp-2 text-sm max-w-[90%] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 delay-300">
+                          {project.description}
+                        </p>
+                        
+                        <div className="pt-4 flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-500 transform translate-y-4 group-hover:translate-y-0">
+                          <button className="flex items-center gap-2 text-white text-xs font-bold uppercase tracking-widest group/btn">
+                            Detailed View 
+                            <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center group-hover/btn:bg-primary group-hover/btn:text-[#06080A] transition-all duration-500">
+                              <ArrowUpRight className="w-4 h-4" />
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </motion.a>

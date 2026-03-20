@@ -10,6 +10,7 @@ const credentials = [
   "Experienced team of licensed civil & structural engineers",
   "Adherence to international engineering standards",
   "ISO-compliant quality management processes",
+  "Advanced NDT and sub-soil investigation capabilities",
   "Full insurance coverage on all active projects",
 ];
 
@@ -72,8 +73,8 @@ const About = () => {
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
               Crestontech Engineering Limited is a leading construction engineering firm 
-              based in Lagos, Nigeria, specializing in piling works, building construction, 
-              and geotechnical engineering. We combine proven methodologies with modern 
+              based in Lagos, Nigeria, specializing in piling works, sub-soil investigation, 
+              NDT, and geotechnical engineering. We combine proven methodologies with modern 
               technology to deliver robust infrastructure solutions.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">

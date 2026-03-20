@@ -79,8 +79,8 @@ export default function HeroV2() {
           className="flex flex-col md:flex-row items-start md:items-end justify-between gap-10 mt-8"
         >
           <p className="max-w-xl text-lg md:text-xl text-white/60 font-light leading-relaxed">
-            Avant-garde piling, geotechnical intelligence, and master-crafted building construction 
-            engineering solutions delivered across West Africa.
+            Avant-garde piling, geotechnical intelligence, sub-soil investigation, 
+            and NDT engineering solutions delivered across West Africa.
           </p>
           
           <a href="#v2-work" className="group relative flex items-center justify-center w-32 h-32 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors shrink-0 overflow-hidden">
